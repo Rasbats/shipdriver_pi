@@ -1,3 +1,5 @@
+* Add !ci/*.bat, !buildwin/*.bat to .gitignore #676
+
 3.5.1 Oct 21, 2026
 * Add win64 builds.
 * Add new Flatpak build using runtime 26.08
