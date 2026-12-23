@@ -10,7 +10,7 @@ set "GIT_HOME=C:\Program Files\Git"
 :: %CONFIGURATION% comes from appveyor.yml, set a default if invoked elsewise.
 if "%CONFIGURATION%" == "" set "CONFIGURATION=RelWithDebInfo"
 
-call %SCRIPTDIR%..\buildwin\win_deps.bat
+call %SCRIPTDIR%..\buildwin\win_deps_64.bat
 echo USING wxWidgets_LIB_DIR: !wxWidgets_LIB_DIR!
 echo USING wxWidgets_ROOT_DIR: !wxWidgets_ROOT_DIR!
 
@@ -24,8 +24,8 @@ if not defined VCINSTALLDIR (
 if exist build (rmdir /s /q build)
 mkdir build && cd build
 
-set "GENERATOR_PLATFORM=Win32"
-set "OCPN_TARGET=msvc-wx32;10;x86"
+set "GENERATOR_PLATFORM=x64"
+set "OCPN_TARGET=msvc-x64;10;x86"
 if /I "%PLATFORM%"=="x64" (
   set "GENERATOR_PLATFORM=x64"
   set "OCPN_TARGET=msvc-64;10;x86_64"

@@ -16,3 +16,4 @@ plugins
 *.bak
 buildwin/*.7z
 *.user
+!build_x64.bat
