@@ -12,7 +12,7 @@ msgmerge --version >nul 2>&1
 if errorlevel 1 (
   choco install poedit -y --no-progress
   if errorlevel 1 exit /b 1
-  set "PATH=%PATH%;C:\Program Files (x86)\Poedit\Gettexttools\bin"
+  set "PATH=C:\Program Files\Poedit\GettextTools\bin"
 )
 
 :: Install git if required.
