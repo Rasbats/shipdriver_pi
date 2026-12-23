@@ -48,7 +48,7 @@ set "VCPKG_DISABLE_METRICS=1"
 call "%OCPN_VCPKG_ROOT%\bootstrap-vcpkg.bat" -disableMetrics
 if errorlevel 1 exit /b 1
 echo After Bootstrap
-call "%OCPN_VCPKG_ROOT%\vcpkg.exe" install openssl:x64-windows curl:x64-windows libarchive:x64-windows glew:x64-windows liblzma:x64-windows --debug
+call "%OCPN_VCPKG_ROOT%\vcpkg.exe" install openssl:x64-windows-release curl:x64-windows-release libarchive:x64-windows-release glew:x64-windows-release liblzma:x64-windows-release --host-triplet=x64-windows-release
 if errorlevel 1 exit /b 1
 echo After vcpkg intall...
 
@@ -90,7 +90,7 @@ type "%CACHE_DIR%\wx-config.bat"
 
 :: Make sure the pre-compiled vcpkg libraries are in place
 
-set "vcpkg=%OCPN_VCPKG_ROOT%\installed\x64-windows"
+set "vcpkg=%OCPN_VCPKG_ROOT%\installed\x64-windows-release"
 set "dest=%CACHE_DIR%\buildwin"
 if not exist "%dest%" mkdir "%dest%"
 if not exist "%dest%\include" mkdir "%dest%\include"
