@@ -32,6 +32,10 @@ if errorlevel 1 (
 makensis /VERSION >nul 2>&1
 if errorlevel 1 exit /b 1
 
+:: Python packages used by upload.bat and ci/git-push
+python -m pip install -q --no-warn-script-location cloudsmith-cli cryptography
+if errorlevel 1 exit /b 1
+
 :: curl.exe is supplied by supported Windows build hosts.
 curl.exe --version >nul 2>&1
 if errorlevel 1 exit /b 1
