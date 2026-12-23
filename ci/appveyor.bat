@@ -10,6 +10,19 @@ set "GIT_HOME=C:\Program Files\Git"
 :: %CONFIGURATION% comes from appveyor.yml, set a default if invoked elsewise.
 if "%CONFIGURATION%" == "" set "CONFIGURATION=RelWithDebInfo"
 
+:: Put Gettext (msgfmt, msgmerge) on PATH before the win_deps scripts run,
+:: so they never start the Poedit installer, which hangs on AppVeyor.
+set "GETTEXT_DIR=%SCRIPTDIR%..\cache\gettext"
+set "GETTEXT_URL=https://github.com/mlocati/gettext-iconv-windows/releases/download/v0.21-v1.16/gettext0.21-iconv1.16-static-64.zip"
+if not exist "%SCRIPTDIR%..\cache" mkdir "%SCRIPTDIR%..\cache"
+if not exist "%GETTEXT_DIR%\bin\msgmerge.exe" (
+  curl -fL --retry 3 --max-time 300 -o "%GETTEXT_DIR%.zip" "%GETTEXT_URL%" || exit /b 1
+  7z x -y -o"%GETTEXT_DIR%" "%GETTEXT_DIR%.zip" || exit /b 1
+)
+set "PATH=%GETTEXT_DIR%\bin;%PATH%"
+msgfmt --version || exit /b 1
+msgmerge --version || exit /b 1
+
 :: Win32 and x64 need different dependencies
 if /I "%PLATFORM%"=="x64" (
   call %SCRIPTDIR%..\buildwin\win_deps_x64.bat
@@ -18,14 +31,6 @@ if /I "%PLATFORM%"=="x64" (
 )
 if exist %SCRIPTDIR%..\cache\wx-config.bat call %SCRIPTDIR%..\cache\wx-config.bat
 
-:: Gettext (msgfmt, msgmerge) comes with Poedit. Install it if missing.
-set "POEDIT64=C:\Program Files\Poedit\GettextTools\bin"
-set "POEDIT32=C:\Program Files (x86)\Poedit\GettextTools\bin"
-where msgfmt >nul 2>&1
-if errorlevel 1 if not exist "!POEDIT64!\msgfmt.exe" if not exist "!POEDIT32!\msgfmt.exe" choco install -y poedit
-set "PATH=!PATH!;!POEDIT64!;!POEDIT32!"
-where msgfmt || (echo ERROR: msgfmt.exe not found & exit /b 1)
-where msgmerge || (echo ERROR: msgmerge.exe not found & exit /b 1)
 echo USING wxWidgets_LIB_DIR: !wxWidgets_LIB_DIR!
 echo USING wxWidgets_ROOT_DIR: !wxWidgets_ROOT_DIR!
 
