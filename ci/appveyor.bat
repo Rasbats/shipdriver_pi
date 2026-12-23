@@ -15,8 +15,8 @@ if /I "%PLATFORM%"=="x64" (
   call %SCRIPTDIR%..\buildwin\win_deps_x64.bat
 ) else (
   call %SCRIPTDIR%..\buildwin\win_deps.bat wx32
-  if exist %SCRIPTDIR%..\cache\wx-config.bat call %SCRIPTDIR%..\cache\wx-config.bat
 )
+if exist %SCRIPTDIR%..\cache\wx-config.bat call %SCRIPTDIR%..\cache\wx-config.bat
 
 :: Gettext (msgfmt, msgmerge) comes with Poedit. Install it if missing.
 set "POEDIT64=C:\Program Files\Poedit\GettextTools\bin"
