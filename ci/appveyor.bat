@@ -12,7 +12,7 @@ if "%CONFIGURATION%" == "" set "CONFIGURATION=RelWithDebInfo"
 
 :: Win32 and x64 need different dependencies
 if /I "%PLATFORM%"=="x64" (
-  call %SCRIPTDIR%..\buildwin\win_deps_64.bat
+  call %SCRIPTDIR%..\buildwin\win_deps_x64.bat
 ) else (
   call %SCRIPTDIR%..\buildwin\win_deps.bat wx32
   if exist %SCRIPTDIR%..\cache\wx-config.bat call %SCRIPTDIR%..\cache\wx-config.bat
