@@ -24,6 +24,11 @@ set "PATH=%GETTEXT_DIR%\bin;%PATH%"
 msgfmt --version || exit /b 1
 msgmerge --version || exit /b 1
 
+:: AppVeyor's default Python is 32-bit, for which pip would have to compile
+:: cryptography from source. Use the 64-bit Python for both jobs.
+if exist "C:\Python312-x64\python.exe" set "PATH=C:\Python312-x64;C:\Python312-x64\Scripts;%PATH%"
+python -c "import struct,sys; print(sys.executable); sys.exit(struct.calcsize('P')-8)" || (echo ERROR: 64-bit Python not found & exit /b 1)
+
 :: Win32 and x64 need different dependencies
 if /I "%PLATFORM%"=="x64" (
   call %SCRIPTDIR%..\buildwin\win_deps_x64.bat || (echo ERROR: win_deps_x64.bat failed & exit /b 1)
