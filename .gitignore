@@ -12,7 +12,6 @@ cmake-build-*
 plugins
 !ci/*.bat
 !buildwin/*.bat
-*.bat
 *.bak
 buildwin/*.7z
 *.user
