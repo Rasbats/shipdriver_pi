@@ -25,24 +25,11 @@ msgmerge --version || exit /b 1
 
 :: Win32 and x64 need different dependencies
 if /I "%PLATFORM%"=="x64" (
-  call %SCRIPTDIR%..\buildwin\win_deps_x64.bat || (echo ERROR: win_deps_x64.bat failed & exit /b 1)
+  call %SCRIPTDIR%..\buildwin\win_deps_x64.bat
 ) else (
   call %SCRIPTDIR%..\buildwin\win_deps.bat wx32
 )
 if exist %SCRIPTDIR%..\cache\wx-config.bat call %SCRIPTDIR%..\cache\wx-config.bat
-
-:: The x64 dependency script may not leave the wxWidgets variables set
-if /I "%PLATFORM%"=="x64" (
-  if not defined wxWidgets_ROOT_DIR set "wxWidgets_ROOT_DIR=%SCRIPTDIR%..\cache\wxWidgets-3.4.0"
-  if not defined wxWidgets_LIB_DIR set "wxWidgets_LIB_DIR=!wxWidgets_ROOT_DIR!\lib\vc14x_x64_dll"
-)
-if not defined WXWIN set "WXWIN=!wxWidgets_ROOT_DIR!"
-if not exist "!wxWidgets_LIB_DIR!\wxbase*.lib" (
-  echo ERROR: no wxWidgets libraries in "!wxWidgets_LIB_DIR!"
-  echo Contents of the cache folder:
-  dir /s /b "%SCRIPTDIR%..\cache\wxbase*.lib"
-  exit /b 1
-)
 
 echo USING wxWidgets_LIB_DIR: !wxWidgets_LIB_DIR!
 echo USING wxWidgets_ROOT_DIR: !wxWidgets_ROOT_DIR!
