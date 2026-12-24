@@ -40,6 +40,9 @@ if errorlevel 1 exit /b 1
 curl.exe --version >nul 2>&1
 if errorlevel 1 exit /b 1
 
+:: Set OCPN_SKIP_VCPKG=1 to build without vcpkg
+if defined OCPN_SKIP_VCPKG goto :wxwidgets
+
 if not exist "%OCPN_VCPKG_ROOT%\bootstrap-vcpkg.bat" (
   git clone https://github.com/microsoft/vcpkg "%OCPN_VCPKG_ROOT%"
   if errorlevel 1 exit /b 1
@@ -55,6 +58,7 @@ echo After vcpkg intall...
 echo The current working directory is: %CD%
 echo The batch file is located in: %~dp0
 
+:wxwidgets
 :: If needed, download wxWidgets binary build.
 
 echo The cache directory is: %CACHE_DIR%
@@ -87,6 +91,8 @@ echo set "wxWidgets_LIB_DIR=%WXWIN%\lib\vc14x_x64_dll" >> "%CACHE_DIR%\wx-config
 :: Verify
 @echo on
 type "%CACHE_DIR%\wx-config.bat"
+
+if defined OCPN_SKIP_VCPKG goto :done
 
 :: Make sure the pre-compiled vcpkg libraries are in place
 
@@ -162,4 +168,5 @@ copy "%vcpkg%\bin\glew32.dll" "%dest%\"
 curl.exe -fL https://curl.se/ca/cacert.pem -o "%dest%\curl-ca-bundle.crt"
 if errorlevel 1 exit /b 1
 
+:done
 echo Leaving win_deps_x64.bat
