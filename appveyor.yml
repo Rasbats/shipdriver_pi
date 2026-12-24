@@ -13,6 +13,15 @@ platform:
 configuration: RelWithDebInfo
 test: false
 
+environment:
+  # Use the vcpkg already on the image: no clone, and library versions stay put
+  OCPN_VCPKG_ROOT: C:\Tools\vcpkg
+  APPVEYOR_SAVE_CACHE_ON_ERROR: true
+
+# Keep vcpkg's compiled packages between builds
+cache:
+  - '%LOCALAPPDATA%\vcpkg\archives -> buildwin\win_deps_x64.bat'
+
 before_build:
   - git submodule update --init opencpn-libs
   - set "VS_HOME=C:\Program Files\Microsoft Visual Studio\2022"
