@@ -248,7 +248,7 @@ wxString AisMaker::nmeaEncode(wxString type, int iMMSI, wxString status,
   BigString = BigString + State;
 
   string capsule = NMEAencapsulate(BigString, 28);
-  string aisnmea = "AIVDM,1,1,," + Channel + "," + capsule + ",O";
+  string aisnmea = "AIVDM,1,1,," + Channel + "," + capsule + ",0";
   wxString myNMEA = aisnmea;
   wxString myCheck = makeCheckSum(myNMEA);
 
