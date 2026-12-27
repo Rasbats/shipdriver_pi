@@ -328,7 +328,7 @@ wxString AisMaker::nmeaEncode1_2_3(int message_id, int iMMSI, int nav_status,
   string channel1 = (const char*)channel.mb_str();
 
   string capsule = NMEAencapsulate(BigString, numSixes);
-  string aisnmea = "AIVDM,1,1,," + channel1 + "," + capsule + ",O";
+  string aisnmea = "AIVDM,1,1,," + channel1 + "," + capsule + ",0";
   wxString myNMEA_SART = aisnmea;
   wxString myCheck = makeCheckSum(myNMEA_SART);
 
